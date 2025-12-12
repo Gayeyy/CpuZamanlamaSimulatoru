@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU Zamanlama Algoritmaları Simülatörü</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CPU Zamanlama Algoritmaları Simülatörü</h1>
+           
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#home">Ana Sayfa</a></li>
+                <li><a href="#algorithms">Algoritmalar</a></li>
+                <li><a href="#simulator">Simülatör</a></li>
+                <li><a href="#results">Sonuçlar</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <section id="home" class="active">
+                <h2>Proje Hakkında</h2>
+                <p>Bu proje, çeşitli CPU zamanlama algoritmalarının performansını karşılaştıran interaktif bir simülatördür.</p>
+                
+                <div class="features">
+                    <div class="feature-card">
+                        <h3>FCFS</h3>
+                        <p>İlk Gelen İlk Servis Alır</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>SJF</h3>
+                        <p>En Kısa İşlem Önce</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Round Robin</h3>
+                        <p>Zaman Paylaşımlı</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Priority</h3>
+                        <p>Öncelik Tabanlı</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="algorithms">
+                <h2>Zamanlama Algoritmaları</h2>
+                <div class="algorithm-grid">
+                    <div class="algorithm-card">
+                        <h3>FCFS</h3>
+                        <p><strong>Preemptive:</strong> Hayır | <strong>Avantaj:</strong> Basit | <strong>Dezavantaj:</strong> Convoy effect</p>
+                    </div>
+                    
+                    <div class="algorithm-card">
+                        <h3>Preemptive SJF</h3>
+                        <p><strong>Preemptive:</strong> Evet | <strong>Avantaj:</strong> Optimal bekleme | <strong>Dezavantaj:</strong> Starvation</p>
+                    </div>
+                    
+                    <div class="algorithm-card">
+                        <h3>Non-Preemptive SJF</h3>
+                        <p><strong>Preemptive:</strong> Hayır | <strong>Avantaj:</strong> İyi bekleme | <strong>Dezavantaj:</strong> Uzun bekler</p>
+                    </div>
+                    
+                    <div class="algorithm-card">
+                        <h3>Round Robin</h3>
+                        <p><strong>Quantum:</strong> 2 | <strong>Avantaj:</strong> Adil | <strong>Dezavantaj:</strong> Bağlam yükü</p>
+                    </div>
+                    
+                    <div class="algorithm-card">
+                        <h3>Preemptive Priority</h3>
+                        <p><strong>Preemptive:</strong> Evet | <strong>Avantaj:</strong> Öncelikli | <strong>Dezavantaj:</strong> Starvation</p>
+                    </div>
+                    
+                    <div class="algorithm-card">
+                        <h3>Non-Preemptive Priority</h3>
+                        <p><strong>Preemptive:</strong> Hayır | <strong>Avantaj:</strong> Sıralı | <strong>Dezavantaj:</strong> Az responsive</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="simulator">
+                <h2>İnteraktif Simülatör</h2>
+                
+                <div class="input-section">
+                    <h3>Processleri Tanımla</h3>
+                    <div class="process-form">
+                        <div class="form-row">
+                            <label>Process ID:</label>
+                            <input type="text" id="processId" placeholder="P1">
+                        </div>
+                        <div class="form-row">
+                            <label>Varış Zamanı:</label>
+                            <input type="number" id="arrivalTime" min="0" value="0">
+                        </div>
+                        <div class="form-row">
+                            <label>İşlem Süresi:</label>
+                            <input type="number" id="burstTime" min="1" value="5">
+                        </div>
+                        <div class="form-row">
+                            <label>Öncelik:</label>
+                            <select id="priority">
+                                <option value="low">Düşük</option>
+                                <option value="normal" selected>Normal</option>
+                                <option value="high">Yüksek</option>
+                            </select>
+                        </div>
+                        <button onclick="addProcess()">Process Ekle</button>
+                    </div>
+                    
+                    <div class="process-list">
+                        <h4>Eklenen Processler</h4>
+                        <div id="processTable"></div>
+                        <button onclick="clearProcesses()">Temizle</button>
+                        <button onclick="loadDefault()">Örnek Veriler</button>
+                    </div>
+                </div>
+
+                <div class="algorithm-selection">
+                    <h3>Algoritma Seçimi</h3>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" value="fcfs" checked> FCFS</label>
+                        <label><input type="checkbox" value="sjf_preemptive" checked> Preemptive SJF</label>
+                        <label><input type="checkbox" value="sjf_nonpreemptive" checked> Non-Preemptive SJF</label>
+                        <label><input type="checkbox" value="roundrobin" checked> Round Robin</label>
+                        <label><input type="checkbox" value="priority_preemptive" checked> Preemptive Priority</label>
+                        <label><input type="checkbox" value="priority_nonpreemptive" checked> Non-Preemptive Priority</label>
+                    </div>
+                    <button onclick="runSimulation()">Simülasyonu Başlat</button>
+                    
+                    <div class="results-section" id="results" style="display:none;">
+                        <h3>Simülasyon Sonuçları</h3>
+                        <div id="resultsContainer"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 CPU Zamanlama Algoritmaları Simülatörü - Gaye Yazıcı</p>
+        </footer>
+    </div>
+
+    <div id="welcomeModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3>Simülatöre Hoş Geldiniz!</h3>
+            <p>Simülasyonu hızlıca başlatmak için:<br>
+            <strong>Örnek Veriler</strong> butonuna basıp<br>
+            <strong>Simülasyonu Başlat</strong> butonuna basabilirsiniz</p>
+            <button class="modal-button" onclick="closeWelcomeModal()">Tamam</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        window.onload = function() {
+            setTimeout(showWelcomeModal, 500);
+        };
+
+        function showWelcomeModal() {
+            document.getElementById('welcomeModal').style.display = 'flex';
+        }
+
+        function closeWelcomeModal() {
+            document.getElementById('welcomeModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
